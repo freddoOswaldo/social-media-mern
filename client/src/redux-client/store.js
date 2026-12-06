@@ -8,7 +8,7 @@ import {
   REHYDRATE,
   persistReducer,
 } from "redux-persist";
-import storage from "redux-persist/lib/storage";
+import storage from "redux-persist/es/storage";
 import { auth, theme, user } from "redux-client/states";
 const persistConfig = {
   key: "root",

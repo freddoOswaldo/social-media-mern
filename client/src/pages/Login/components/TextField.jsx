@@ -102,7 +102,7 @@ const MessageError = styled.span`
   font-size: 0.7rem;
 `;
 
-const TextField = ({ name, errors, register, type }) => {
+const TextField = ({ name, errors, register, type = "text" }) => {
   const { palette } = useTheme();
   const { main, error } = palette.primary;
   const { dark, mediumLight } = palette.neutral;
@@ -142,8 +142,5 @@ TextField.propTypes = {
   type: string,
 };
 
-TextField.defaultProps = {
-  type: "text",
-};
 
 export default TextField;

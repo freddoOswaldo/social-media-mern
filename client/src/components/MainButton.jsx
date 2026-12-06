@@ -4,10 +4,10 @@ import { CircularProgress, useTheme } from "@mui/material";
 
 const MainButton = ({
   children,
-  type,
-  isDisabled,
-  isFetching,
-  borderRadius,
+  type = "button",
+  isDisabled = false,
+  isFetching = false,
+  borderRadius = "4px",
   onClick,
 }) => {
   const { palette } = useTheme();
@@ -37,11 +37,5 @@ MainButton.propTypes = {
   onClick: func,
 };
 
-MainButton.defaultProps = {
-  type: "button",
-  isFetching: false,
-  isDisabled: false,
-  borderRadius: "4px",
-};
 
 export default MainButton;

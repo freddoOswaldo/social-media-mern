@@ -1,3 +1,4 @@
+import { assetUrl } from "config";
 import { string } from "prop-types";
 import { BoxFlex } from "styled-components/Layout";
 
@@ -9,8 +10,8 @@ const UserImage = ({ image, size = "60px" }) => {
         width={size}
         height={size}
         alt="user"
-        // eslint-disable-next-line no-undef
-        src={`${process.env.REACT_APP_URL_BACKEND}/assets/${image}`}
+        
+        src={assetUrl(image)}
       />
     </BoxFlex>
   );

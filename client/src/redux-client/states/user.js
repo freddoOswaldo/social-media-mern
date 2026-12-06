@@ -10,6 +10,7 @@ const initialState = {
   fetchingFriend: false,
   errorFriend: null,
   profile: null,
+  profileFriends: [],
   fetchingProfile: false,
   errorProfile: null,
 };
@@ -125,6 +126,25 @@ export const getUser = createAsyncThunk("getUser", async (userId, thunkApi) => {
   }
 });
 
+export const getProfileFriends = createAsyncThunk(
+  "getProfileFriends",
+  async (userId, thunkApi) => {
+    try {
+      const { token } = thunkApi.getState().auth;
+      const response = await userApi.getUserFriends(userId, token);
+      return response.data;
+    } catch (err) {
+      return thunkApi.rejectWithValue(
+        err.response
+          ? err.response.data
+          : {
+              msg: constants.GENERAL_ERROR,
+            }
+      );
+    }
+  }
+);
+
 export const userSlice = createSlice({
   name: "user",
   initialState,
@@ -138,6 +158,7 @@ export const userSlice = createSlice({
     cleanProfile: (state) => ({
       ...state,
       profile: null,
+      profileFriends: [],
     }),
     setFriends: (state, action) => {
       if (state.user) {
@@ -187,6 +208,14 @@ export const userSlice = createSlice({
         fetchingProfile: false,
         errorProfile: null,
         profile: user,
+      }))
+      .addCase(getProfileFriends.pending, (state) => ({
+        ...state,
+        profileFriends: [],
+      }))
+      .addCase(getProfileFriends.fulfilled, (state, { payload: { friends } }) => ({
+        ...state,
+        profileFriends: friends,
       }))
       .addMatcher(isAnyOf(patchLike.fulfilled), (state, { payload }) => {
         const { post: payloadPost } = payload;
@@ -239,7 +268,6 @@ export const userSlice = createSlice({
 });
 
 export const {
-  setPost,
   setPosts,
   setFriends,
   setUser,

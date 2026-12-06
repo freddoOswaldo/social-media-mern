@@ -26,34 +26,28 @@ const CustomH4 = styled.h4`
   }
 `;
 
-const UserWidget = ({ fromProfile }) => {
+const UserWidget = ({ fromProfile = false }) => {
   const navigate = useNavigate();
-  let userData = null;
-  if (fromProfile) {
-    const { profile } = useSelector(({ user }) => user);
-    userData = profile;
-  } else {
-    const { user } = useSelector(({ user }) => user);
-    userData = user;
-  }
-
-  const {
-    picturePath,
-    firstName,
-    lastName,
-    friends = {},
-    occupation,
-    location,
-    viewedProfile,
-    impressions,
-    _id,
-  } = userData;
+  const { user, profile } = useSelector(({ user }) => user);
+  const userData = fromProfile ? profile : user;
   const {
     palette: { neutral, primary },
   } = useTheme();
   const { dark, medium, main } = neutral;
   const { light } = primary;
   if (!userData) return null;
+
+  const {
+    picturePath,
+    firstName,
+    lastName,
+    friends = [],
+    occupation,
+    location,
+    viewedProfile,
+    impressions,
+    _id,
+  } = userData;
   return (
     <WidgetWrapper>
       <BoxFlex
@@ -126,7 +120,7 @@ const UserWidget = ({ fromProfile }) => {
             gap="1rem"
           >
             <img
-              src="../assets/twitter.png"
+              src="/assets/twitter.png"
               alt="twitter"
               width={24}
               height={24}
@@ -145,7 +139,7 @@ const UserWidget = ({ fromProfile }) => {
             gap="1rem"
           >
             <img
-              src="../assets/linkedin.png"
+              src="/assets/linkedin.png"
               alt="linkedin"
               width={24}
               height={24}
@@ -168,7 +162,4 @@ UserWidget.propTypes = {
   fromProfile: bool,
 };
 
-UserWidget.defaultProps = {
-  fromProfile: false,
-};
 export default UserWidget;

@@ -3,61 +3,43 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "@emotion/react": "^11.10.6",
-    "@emotion/styled": "^11.10.6",
-    "@hookform/resolvers": "^3.0.0",
-    "@mui/icons-material": "^5.11.11",
-    "@mui/material": "^5.12.1",
-    "@reduxjs/toolkit": "^1.9.3",
-    "@testing-library/jest-dom": "^5.16.5",
-    "@testing-library/react": "^13.4.0",
-    "@testing-library/user-event": "^13.5.0",
-    "axios": "^1.3.5",
-    "env-cmd": "^10.1.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-dropzone": "^14.2.3",
-    "react-hook-form": "^7.43.7",
-    "react-redux": "^8.0.5",
-    "react-router-dom": "^6.9.0",
-    "react-scripts": "5.0.1",
+    "@emotion/is-prop-valid": "^1.4.0",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@hookform/resolvers": "^7.0.12",
+    "@mui/icons-material": "^7.3.11",
+    "@mui/material": "^7.3.11",
+    "@reduxjs/toolkit": "^2.16.0",
+    "axios": "^1.22.0",
+    "prop-types": "^15.8.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-dropzone": "^20.2.1",
+    "react-hook-form": "^7.93.0",
+    "react-redux": "^9.3.1",
+    "react-router-dom": "^7.18.7",
     "redux-persist": "^6.0.0",
-    "styled-components": "^5.3.9",
-    "web-vitals": "^2.1.4",
-    "yup": "^1.0.2"
+    "styled-components": "^6.7.0",
+    "yup": "^1.7.1"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject",
-    "dev": "env-cmd -e dev npm run start",
-    "prod": "env-cmd -e production npm run start",
-    "build-prod": "env-cmd -e production npm run build"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint src"
   },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
-  },
-  "resolutions": {
-    "styled-components": "^5"
-  },
+  "type": "module",
   "devDependencies": {
-    "eslint": "^8.36.0",
-    "eslint-plugin-react": "^7.32.2"
-  }
+    "@eslint/js": "^9.39.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "vite": "^8.4.1"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "description": "React client for the SocialMedia MERN demo"
 }

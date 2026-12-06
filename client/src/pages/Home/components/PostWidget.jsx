@@ -1,3 +1,4 @@
+import { assetUrl } from "config";
 import { shape, string, arrayOf, any } from "prop-types";
 import {
   ChatBubbleOutlineOutlined,
@@ -9,30 +10,29 @@ import { useTheme } from "@mui/material";
 import { Divider, IconButton } from "components";
 import Friend from "components/Friend";
 import WidgetWrapper from "components/WidgetWrapper";
-import { useId, useState } from "react";
+import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { patchLike } from "redux-client/states";
 import { BoxFlex } from "styled-components/Layout";
 import { CustomSpan } from "styled-components/Text";
 
 const PostWidget = ({
-  postId,
-  postUserId,
-  name,
-  description,
-  location,
-  picturePath,
-  userPicturePath,
-  likes,
-  comments,
+  postId = "",
+  postUserId = "",
+  name = "",
+  description = "",
+  location = "",
+  picturePath = "",
+  userPicturePath = "",
+  likes = {},
+  comments = [],
 }) => {
   const dispatch = useDispatch();
   const [isComments, setIsComments] = useState(false);
-  const {
-    user: { _id: loggedInUserId },
-  } = useSelector(({ user }) => user);
+  const { user } = useSelector(({ user }) => user);
+  const loggedInUserId = user?._id;
 
-  const isLiked = Boolean(likes[loggedInUserId]);
+  const isLiked = Boolean(loggedInUserId && likes[loggedInUserId]);
 
   const likeCount = Object.keys(likes).length;
 
@@ -61,8 +61,8 @@ const PostWidget = ({
           height="auto"
           alt="post"
           style={{ borderRadius: "0.75rem", marginTop: "0.75rem" }}
-          // eslint-disable-next-line no-undef
-          src={`${process.env.REACT_APP_URL_BACKEND}/assets/${picturePath}`}
+
+          src={assetUrl(picturePath)}
         />
       )}
       <BoxFlex justifyContent="space-between" mt="0.5rem">
@@ -129,16 +129,5 @@ PostWidget.propTypes = {
   userPicturePath: string,
 };
 
-PostWidget.dafaultProps = {
-  comments: [],
-  description: "",
-  likes: {},
-  location: "",
-  name: "",
-  picturePath: "",
-  postId: "",
-  postUserId: "",
-  userPicturePath: "",
-};
 
 export default PostWidget;

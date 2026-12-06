@@ -90,7 +90,7 @@ const Navbar = () => {
   const { light: neutralLight, dark, mediumMain } = theme.palette.neutral;
   const { fontFamily } = theme.typography;
   const { default: background, alt } = theme.palette.background;
-  const { firstName, lastName } = user;
+  const { firstName = "", lastName = "" } = user ?? {};
   const fullName = `${firstName} ${lastName}`;
   return (
     <BoxFlex

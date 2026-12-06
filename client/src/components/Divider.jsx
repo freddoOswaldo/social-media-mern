@@ -7,7 +7,7 @@ const DividerStyled = styled.div`
   margin: ${({ m }) => m};
 `;
 
-const Divider = ({ margin }) => {
+const Divider = ({ margin = "1.1rem 0" }) => {
   const {
     palette: { neutral },
   } = useTheme();
@@ -20,8 +20,5 @@ Divider.propTypes = {
   margin: string,
 };
 
-Divider.defaultProps = {
-  margin: "1.1rem 0",
-};
 
 export default Divider;

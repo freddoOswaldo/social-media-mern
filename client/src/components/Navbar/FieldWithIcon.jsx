@@ -2,12 +2,12 @@ import { InputStyled } from "./styled-components";
 import { node, string } from "prop-types";
 
 const FieldWithIcon = ({
-  children,
+  children = null,
   backgroundColor,
-  placeholder,
-  fontFamily,
-  color,
-  placeholderColor,
+  placeholder = "",
+  fontFamily = "Rubik",
+  color = "",
+  placeholderColor = "",
 }) => {
   return (
     <InputStyled
@@ -31,12 +31,5 @@ FieldWithIcon.propTypes = {
   placeholderColor: string,
 };
 
-FieldWithIcon.defaultProps = {
-  children: null,
-  placeholder: "",
-  fontFamily: "Rubik",
-  color: "",
-  placeholderColor: "",
-};
 
 export default FieldWithIcon;

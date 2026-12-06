@@ -15,3 +15,6 @@ export const patchLike = (postId, userId, token) =>
 
 export const getUser = (userId, token) =>
   getWithToken(`/users/${userId}`, null, token);
+
+export const getUserFriends = (userId, token) =>
+  getWithToken(`/users/${userId}/friends`, null, token);

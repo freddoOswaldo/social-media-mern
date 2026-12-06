@@ -1,8 +1,9 @@
+import { BACKEND_URL } from "config";
 import axios from "axios";
 
 const axiosInstance = axios.create({
-  // eslint-disable-next-line no-undef
-  baseURL: process.env.REACT_APP_URL_BACKEND,
+  
+  baseURL: BACKEND_URL,
 });
 
 export const postWithToken = (uri, requestBody, token) => {
@@ -14,7 +15,7 @@ export const postWithToken = (uri, requestBody, token) => {
   });
 };
 
-export const getWithToken = (uri, params = {}, token) => {
+export const getWithToken = (uri, _params = {}, token) => {
   const headers = {
     Authorization: `Bearer ${token}`,
   };

@@ -2,7 +2,7 @@ import { useTheme } from "@mui/material";
 import { node, string } from "prop-types";
 import { BoxFlex } from "styled-components/Layout";
 
-const WidgetWrapper = ({ children, m }) => {
+const WidgetWrapper = ({ children, m = null }) => {
   const {
     palette: { background },
   } = useTheme();
@@ -27,8 +27,5 @@ WidgetWrapper.propTypes = {
   m: string,
 };
 
-WidgetWrapper.defaultProps = {
-  m: null,
-};
 
 export default WidgetWrapper;

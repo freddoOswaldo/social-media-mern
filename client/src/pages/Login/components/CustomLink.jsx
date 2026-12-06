@@ -6,7 +6,7 @@ const CustomLinkStyled = styled.span`
   text-decoration: underline;
   text-underline-offset: 2px;
   cursor: pointer;
-  ${({ color, hoverColor, activeColor }) => css`
+  ${({ color, hoverColor }) => css`
     color: ${color};
     :hover {
       color: ${hoverColor};

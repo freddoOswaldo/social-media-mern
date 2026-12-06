@@ -4,26 +4,20 @@ import { useDispatch, useSelector } from "react-redux";
 import { getPosts, getUserPosts } from "redux-client/states";
 import PostWidget from "./PostWidget";
 
-const PostsWidget = ({ fromProfile }) => {
+const PostsWidget = ({ fromProfile = false }) => {
   const dispatch = useDispatch();
 
-  let userData = null;
-  const { posts } = useSelector(({ user }) => user);
-  if (fromProfile) {
-    const { profile } = useSelector(({ user }) => user);
-    userData = profile;
-  } else {
-    const { user } = useSelector(({ user }) => user);
-    userData = user;
-  }
+  const { posts, user, profile } = useSelector(({ user }) => user);
+  const userData = fromProfile ? profile : user;
+  const userId = userData?._id;
 
   useEffect(() => {
     if (fromProfile) {
-      dispatch(getUserPosts(userData._id));
+      if (userId) dispatch(getUserPosts(userId));
     } else {
       dispatch(getPosts());
     }
-  }, []);
+  }, [dispatch, fromProfile, userId]);
 
   return (
     <>
@@ -61,9 +55,6 @@ const PostsWidget = ({ fromProfile }) => {
 
 PostsWidget.propTypes = {
   fromProfile: bool,
-};
-PostsWidget.defaultProps = {
-  fromProfile: false,
 };
 
 export default PostsWidget;

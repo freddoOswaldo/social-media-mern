@@ -19,7 +19,7 @@ const InputPostStyled = styled.input`
   }
 `;
 
-const InputPost = ({ placeholder, value, name, onChange }) => {
+const InputPost = ({ placeholder = "", value = "", name, onChange }) => {
   const {
     palette: { neutral },
   } = useTheme();
@@ -47,9 +47,5 @@ InputPost.propTypes = {
   onChange: func.isRequired,
 };
 
-InputPost.defaultProps = {
-  placeholder: "",
-  value: "",
-};
 
 export default InputPost;

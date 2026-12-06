@@ -90,13 +90,19 @@ const Form = () => {
 
   useEffect(() => {
     dispatch(init());
-  }, []);
+  }, [dispatch]);
 
   useEffect(() => {
-    if (success) {
-      isLogin ? navigate("/home") : setPageType(constantsForm.LOGIN);
+    if (!success) return;
+    if (isLogin) {
+      navigate("/home");
+    } else {
+      // Registered: go back to the login form and clear the success flag
+      reset();
+      setPageType(constantsForm.LOGIN);
+      dispatch(init());
     }
-  }, [success]);
+  }, [success, isLogin, navigate, dispatch, reset]);
 
   return (
     <BoxFlex isVertical gap="20px 0">

@@ -1,16 +1,15 @@
+import { arrayOf, shape } from "prop-types";
 import { useTheme } from "@mui/material";
 import Friend from "components/Friend";
 import WidgetWrapper from "components/WidgetWrapper";
-import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 import { BoxFlex } from "styled-components/Layout";
 import { CustomH5 } from "styled-components/Text";
 import constants from "utils/constants";
 
-const FriendListWidget = () => {
-  const {
-    user: { friends },
-  } = useSelector(({ user }) => user);
+const FriendListWidget = ({ friends: friendsProp }) => {
+  const { user } = useSelector(({ user }) => user);
+  const friends = friendsProp ?? user?.friends;
 
   const {
     palette: { neutral },
@@ -34,14 +33,19 @@ const FriendListWidget = () => {
               key={_id}
               friendId={_id}
               name={`${firstName} ${lastName}`}
-              subtitle={occupation}
-              userPicturePath={picturePath}
+              subtitle={occupation || ""}
+              userPicturePath={picturePath || ""}
             />
           )
         )}
       </BoxFlex>
     </WidgetWrapper>
   );
+};
+
+FriendListWidget.propTypes = {
+  // When omitted, the logged-in user's friends are shown
+  friends: arrayOf(shape({})),
 };
 
 export default FriendListWidget;

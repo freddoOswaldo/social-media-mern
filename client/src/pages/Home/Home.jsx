@@ -1,4 +1,3 @@
-import { Navbar } from "components";
 import UserWidget from "./components/UserWidget";
 import useMediaQuery from "hooks/useMediaQuery";
 import constants from "utils/constants";

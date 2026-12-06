@@ -22,7 +22,7 @@ const IconButtonStyled = styled.button`
   `}
 `;
 
-const IconButton = ({ children, handleClick, p, backgroundColor }) => {
+const IconButton = ({ children, handleClick = () => {}, p = "7px", backgroundColor = "transparent" }) => {
   const theme = useTheme();
 
   const { hoverButton, mediumLight } = theme.palette.neutral;
@@ -46,10 +46,5 @@ IconButton.propTypes = {
   handleClick: func,
   p: string,
   backgroundColor: string,
-};
-IconButton.defaultProps = {
-  p: "7px",
-  handleClick: () => {},
-  backgroundColor: "transparent",
 };
 export default IconButton;

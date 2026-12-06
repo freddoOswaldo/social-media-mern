@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import * as authApi from "api/auth";
-import { initUser, setUser } from "./user";
+import { setUser } from "./user";
 import constants from "utils/constants";
 
 const initialState = {
@@ -38,7 +38,6 @@ export const register = createAsyncThunk(
       for (let value in user) {
         formData.append(value, user[value]);
       }
-      formData.append("picturePath", user.picture.name);
       const response = await authApi.register(formData);
       return response.data;
     } catch (err) {
@@ -106,10 +105,9 @@ export const authSlice = createSlice({
           success: false,
         };
       })
-      .addCase(register.fulfilled, (_state) => {
+      .addCase(register.fulfilled, () => {
         return {
-          fetching: false,
-          err: null,
+          ...initialState,
           success: true,
         };
       });

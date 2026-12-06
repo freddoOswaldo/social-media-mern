@@ -1,3 +1,4 @@
+import { assetUrl } from "config";
 import { useTheme } from "@mui/material";
 import WidgetWrapper from "components/WidgetWrapper";
 import { BoxFlex } from "styled-components/Layout";
@@ -20,8 +21,8 @@ const AdvertWidget = () => {
         <CustomSpan color={medium}>{constants.CREATE_AD}</CustomSpan>
       </BoxFlex>
       <img
-        // eslint-disable-next-line no-undef
-        src={`${process.env.REACT_APP_URL_BACKEND}/assets/info4.jpeg`}
+        
+        src={assetUrl("info4.jpeg")}
         width="100%"
         height="auto"
         alt="advert"

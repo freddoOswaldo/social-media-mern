@@ -1,11 +1,11 @@
-import { func, shape, instanceOf } from "prop-types";
+import { func, instanceOf } from "prop-types";
 import { DeleteOutline, EditOutlined } from "@mui/icons-material";
 import { useTheme } from "@mui/material";
 import Dropzone from "react-dropzone";
 import { BoxFlex } from "styled-components/Layout";
 import { IconButton } from "components";
 
-const PictureUpload = ({ image, setImage }) => {
+const PictureUpload = ({ image = null, setImage }) => {
   const {
     palette: { neutral, primary },
   } = useTheme();
@@ -61,8 +61,5 @@ PictureUpload.propTypes = {
   setImage: func.isRequired,
 };
 
-PictureUpload.defaultProps = {
-  image: null,
-};
 
 export default PictureUpload;
