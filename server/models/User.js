@@ -5,25 +5,30 @@ const UserSchema = new mongoose.Schema(
     firstName: {
       type: String,
       required: true,
-      min: 2,
-      max: 50,
+      trim: true,
+      minLength: 2,
+      maxLength: 50,
     },
     lastName: {
       type: String,
       required: true,
-      min: 2,
-      max: 50,
+      trim: true,
+      minLength: 2,
+      maxLength: 50,
     },
     email: {
       type: String,
       required: true,
-      max: 50,
+      trim: true,
+      lowercase: true,
+      maxLength: 50,
       unique: true,
     },
     password: {
       type: String,
       required: true,
-      min: 5,
+      // Never returned by queries unless explicitly requested with .select("+password")
+      select: false,
     },
     picturePath: {
       type: String,
@@ -33,12 +38,21 @@ const UserSchema = new mongoose.Schema(
       type: Array,
       default: [],
     },
-    location: String,
-    ocupation: String,
+    location: { type: String, trim: true, maxLength: 100 },
+    occupation: { type: String, trim: true, maxLength: 100 },
     viewedProfile: Number,
     impressions: Number,
   },
-  { timestamps: true }
+  {
+    timestamps: true,
+    toJSON: {
+      transform: (_doc, ret) => {
+        delete ret.password;
+        delete ret.__v;
+        return ret;
+      },
+    },
+  }
 );
 
 const User = mongoose.model("User", UserSchema);

@@ -15,12 +15,13 @@ const PostSchema = new mongoose.Schema(
       required: true,
     },
     location: String,
-    description: String,
+    description: { type: String, trim: true, maxLength: 1000 },
     picturePath: String,
     userPicturePath: String,
     likes: {
       type: Map,
       of: Boolean,
+      default: {},
     },
     comments: {
       type: Array,

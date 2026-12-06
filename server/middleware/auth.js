@@ -1,18 +1,16 @@
 import jwt from "jsonwebtoken";
 
-export const verifyToken = async (req, res, next) => {
-  try {
-    let token = req.header("Authorization");
-    if (!token) return res.status(403).send("Access Denied");
-    if (token.startsWith("Bearer ")) {
-      token = token.slice(7, token.length).trimLeft();
-    }
+export const verifyToken = (req, res, next) => {
+  const header = req.header("Authorization");
+  if (!header || !header.startsWith("Bearer ")) {
+    return res.status(401).json({ msg: "Access denied" });
+  }
 
-    const verified = jwt.verify(token, process.env.JWT_SECRET);
-    req.user = verified;
+  const token = header.slice(7).trim();
+  try {
+    req.user = jwt.verify(token, process.env.JWT_SECRET);
     next();
-  } catch (error) {
-    console.error("🤕 ~ file: auth.js:15 ~ verifyToken ~ error:", error);
-    res.status(500).json({ error: error.message });
+  } catch (_error) {
+    res.status(401).json({ msg: "Invalid or expired token" });
   }
 };
